@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="preload" href="/IMG_5610.webp" as="image" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demai Financial Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.plaid.com/link/v2/stable/link-initialize.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <!-- Load Base Account SDK via CDN for production-grade authentication and payments -->
+    <script src="https://unpkg.com/@base-org/account/dist/base-account.min.js"></script>
+    <script>
+      // Polyfill Buffer for environments that expect it (like various crypto libraries)
+      if (typeof window !== 'undefined' && typeof window.Buffer === 'undefined') {
+        window.Buffer = {
+          isBuffer: () => false,
+          from: (data) => new Uint8Array(data),
+        };
+      }
+      if (typeof window !== 'undefined' && typeof window.global === 'undefined') {
+        window.global = window;
+      }
+    </script>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.2.3",
+    "react-dom": "https://esm.sh/react-dom@19.2.3",
+    "react-dom/client": "https://esm.sh/react-dom@19.2.3/client",
+    "react/jsx-runtime": "https://esm.sh/react@19.2.3/jsx-runtime",
+    "recharts": "https://esm.sh/recharts@3.7.0",
+    "@google/genai": "https://esm.sh/@google/genai@1.19.0",
+    "@reown/appkit/react": "https://aistudiocdn.com/@reown/appkit@1.11.0/react",
+    "@reown/appkit/networks": "https://aistudiocdn.com/@reown/appkit@1.11.0/networks",
+    "@reown/appkit-adapter-wagmi": "https://aistudiocdn.com/@reown/appkit-adapter-wagmi@1.8.17",
+    "@reown/appkit-core": "https://aistudiocdn.com/@reown/appkit-core@1.11.0",
+    "@reown/appkit-ui": "https://aistudiocdn.com/@reown/appkit-ui@1.11.0",
+    "@coinbase/wallet-sdk": "https://aistudiocdn.com/@coinbase/wallet-sdk@4.3.6",
+    "wagmi": "https://esm.sh/wagmi@2.19.5",
+    "viem": "https://esm.sh/viem@2.44.2",
+    "@tanstack/react-query": "https://esm.sh/@tanstack/react-query@5.56.2",
+    "react-dom/": "https://esm.sh/react-dom@19.2.3/",
+    "react/": "https://esm.sh/react@19.2.3/",
+    "recharts/": "https://esm.sh/recharts@3.7.0/",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "@originjs/vite-plugin-federation": "https://esm.sh/@originjs/vite-plugin-federation@^1.4.1",
+    "path-browserify": "https://esm.sh/path-browserify@0.12.7",
+    "@types/node": "https://esm.sh/@types/node@25.0.10",
+    "url": "https://esm.sh/url@^0.11.4",
+    "viem/": "https://esm.sh/viem@^2.45.0/",
+    "@reown/appkit": "https://aistudiocdn.com/@reown/appkit@1.1.8",
+    "path": "https://esm.sh/path@^0.12.7",
+    "@reown/appkit/": "https://esm.sh/@reown/appkit@^1.8.17/",
+    "@tanstack/query-core": "https://esm.sh/@tanstack/query-core@^5.90.20"
+  }
+}
+</script>
+  </head>
+  <body class="bg-gray-900">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script>
+      // Global initialization of Base SDK for cross-component access
+      window.addEventListener('DOMContentLoaded', () => {
+        if (window.createBaseAccountSDK) {
+          window.demaiBaseSDK = window.createBaseAccountSDK({
+            appName: "Demai Sovereign Hub",
+            appLogoUrl: "https://avatars.githubusercontent.com/u/221693154?s=48&v=4",
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
